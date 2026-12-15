@@ -81,7 +81,12 @@ struct FingeringChartView: View {
         .safeAreaInset(edge: .bottom) {
             if let pitch = selection.soundingPitch, let sounding = selection.soundingNote {
                 VStack(spacing: AdagioTheme.Space.sm) {
-                    NoteSampler(pitch: pitch, isActive: isActive, contextID: instrument.id)
+                    if let profile = woodwindProfile {
+                        WoodwindReference(family: profile.family, soundingMIDI: Int(pitch.midiNoteNumber),
+                                          isActive: isActive, instrumentID: instrument.id)
+                    } else {
+                        NoteSampler(pitch: pitch, isActive: isActive, contextID: instrument.id)
+                    }
                     if verticalSizeClass != .compact {
                         Text(sizeCategory.isAccessibilityCategory ? "Sounding \(sounding.description)" : "Hear sounding \(sounding.description) · A4 = 440 Hz")
                             .font(.caption)
@@ -244,8 +249,10 @@ struct FingeringChartView: View {
                 .accessibilityLabel("Available fingerings")
                 .accessibilityValue(Text(verbatim: String(fingeringCount)))
                 .accessibilityIdentifier("fingerings.count")
-            Text("● pressed · ○ released").font(.caption)
-                .foregroundColor(AdagioTheme.Colors.secondaryInk)
+            if woodwindProfile == nil {
+                Text("● pressed · ○ released").font(.caption)
+                    .foregroundColor(AdagioTheme.Colors.secondaryInk)
+            }
         }
     }
     private var spellingButton: some View {

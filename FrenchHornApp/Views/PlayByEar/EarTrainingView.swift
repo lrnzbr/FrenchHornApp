@@ -2,7 +2,7 @@ import AdagioCore
 import SwiftUI
 
 /// Ear-training home: progress at a glance and three ways to start a session.
-/// Tap answers only for now; play-it-back needs the microphone wiring that is still to come.
+/// Woodwind sessions also offer an instrument echo for each question.
 struct EarTrainingView: View {
     let instrument: Instrument
     var isActive = true
@@ -35,7 +35,7 @@ struct EarTrainingView: View {
                         .accessibilityIdentifier("ear.start.intervals")
                 }
 
-                Text("Eight short questions. Listen first, then choose what you heard. Notes are named as your \(instrument.name) reads them.")
+                Text("Eight short questions. Listen first, then answer. Notes are named as your \(instrument.name) reads them.")
                     .font(AdagioTheme.TypeStyle.support)
                     .foregroundColor(AdagioTheme.Colors.secondaryInk)
             }
@@ -44,7 +44,7 @@ struct EarTrainingView: View {
         .fullScreenCover(item: $route) { route in
             EarSessionView(focus: route.focus, profile: profile, store: store)
         }
-        .onChange(of: isActive) { active in
+        .onChange(of: isActive) { _, active in
             if !active { route = nil }
         }
     }
@@ -90,9 +90,19 @@ struct EarSessionView: View {
     let profile: InstrumentProfile?
 
     @StateObject private var player = EarPromptPlayer()
+    @StateObject private var tone = StudioTransport()
+    @StateObject private var echo = StudioTransport()
     @State private var session: EarSession
     @State private var hasHeardPrompt = false
     @Environment(\.dismiss) private var dismiss
+
+    private var woodwind: InstrumentFamily? {
+        guard let family = profile?.family, family != .brass else { return nil }
+        return family
+    }
+
+    private var isPlaying: Bool { woodwind == nil ? player.isPlaying : tone.isRunning }
+    private var promptError: String? { woodwind == nil ? player.errorMessage : tone.error }
 
     init(focus: EarFocus, profile: InstrumentProfile?, store: EarTrainingStore) {
         self.store = store
@@ -105,7 +115,7 @@ struct EarSessionView: View {
             inputMode: .tap,
             profile: profile,
             mastery: progress.mastery,
-            echoAllowed: false,
+            echoAllowed: profile.map { $0.family != .brass } ?? false,
             now: Date(),
             using: &generator))
     }
@@ -135,7 +145,7 @@ struct EarSessionView: View {
         .navigationViewStyle(.stack)
         .foregroundColor(AdagioTheme.Colors.ink)
         .tint(AdagioTheme.Colors.accent)
-        .stopPlaybackOnAudioChange { player.stop() }
+        .stopPlaybackOnAudioChange { stopAudio() }
     }
 
     // MARK: - Question
@@ -151,25 +161,42 @@ struct EarSessionView: View {
             .foregroundColor(AdagioTheme.Colors.secondaryInk)
 
         Button {
-            hasHeardPrompt = true
-            player.play(midiNotes: challenge.playbackMIDI)
+            if let woodwind {
+                tone.playPrompt(challenge.playbackMIDI, family: woodwind)
+            } else {
+                player.play(midiNotes: challenge.playbackMIDI)
+            }
+            hasHeardPrompt = promptError == nil
         } label: {
-            Label(player.isPlaying ? "Playing…" : (hasHeardPrompt ? "Replay prompt" : "Play prompt"),
-                  systemImage: player.isPlaying ? "speaker.wave.3.fill" : "play.fill")
+            Label(isPlaying ? "Playing…" : (hasHeardPrompt ? "Replay prompt" : "Play prompt"),
+                  systemImage: isPlaying ? "speaker.wave.3.fill" : "play.fill")
         }
         .buttonStyle(AdagioPrimaryButtonStyle())
-        .disabled(player.isPlaying)
+        .disabled(isPlaying || echo.isRunning)
         .accessibilityIdentifier("ear.prompt")
 
-        if let message = player.errorMessage {
+        if let message = promptError {
             Text(message)
                 .font(.callout)
                 .foregroundColor(AdagioTheme.Colors.attention)
         }
 
-        VStack(spacing: AdagioTheme.Space.sm) {
-            ForEach(challenge.answers) { answer in
-                answerButton(answer, challenge: challenge)
+        if woodwind != nil, session.phase == .awaitingAnswer, hasHeardPrompt || session.inputMode == .echo {
+            Button(session.inputMode == .tap ? "Answer with your instrument" : "Answer by tapping") {
+                echo.stop()
+                session.use(session.inputMode == .tap ? .echo : .tap)
+            }
+            .disabled(echo.isRunning || isPlaying)
+            .accessibilityIdentifier("ear.echo.switch")
+        }
+
+        if session.inputMode == .echo, session.phase == .awaitingAnswer {
+            echoAnswer(challenge)
+        } else {
+            VStack(spacing: AdagioTheme.Space.sm) {
+                ForEach(challenge.answers) { answer in
+                    answerButton(answer, challenge: challenge)
+                }
             }
         }
 
@@ -178,11 +205,57 @@ struct EarSessionView: View {
         }
     }
 
+    private func echoAnswer(_ challenge: EarChallenge) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                let count = challenge.prompt.targetMIDI.count
+                echo.listenForEcho(seconds: count > 1 ? 4.5 : 3) { notes in
+                    session.submitEcho(notes: notes, progress: &store.progress, now: Date())
+                }
+            } label: {
+                Label(echo.isRunning ? (echo.seconds == nil ? "Preparing microphone…" : "Listening…") : "Play it back",
+                      systemImage: "mic")
+            }
+            .buttonStyle(AdagioSecondaryButtonStyle())
+            .disabled(!hasHeardPrompt || isPlaying || echo.isRunning)
+            .accessibilityIdentifier("ear.echo.record")
+
+            if echo.isRunning {
+                Text("Play the note or interval when Listening appears.")
+                    .font(.footnote)
+            } else if let message = echo.error {
+                Text(message).font(.callout).foregroundStyle(AdagioTheme.Colors.attention)
+            } else if let report = session.lastEchoReport {
+                Text(echoFeedback(report))
+                    .font(.callout).foregroundStyle(AdagioTheme.Colors.attention)
+            }
+
+            Button("Reveal answer") {
+                stopAudio()
+                session.reveal(progress: &store.progress, now: Date())
+            }
+            .disabled(echo.isRunning || isPlaying)
+        }
+    }
+
+    private func echoFeedback(_ report: EarEchoReport) -> String {
+        switch report.outcome {
+        case .correct: return "Correct"
+        case .tooFewNotes: return "Play each note clearly and hold it a little longer."
+        case .wrongPitch:
+            return report.rightNoteOutOfTune ? "Right note. Listen for the center of the pitch." :
+                "Try matching the pitch again."
+        case .wideInterval: return "The interval was too wide. Listen again and try a smaller jump."
+        case .narrowInterval: return "The interval was too narrow. Listen again and try a wider jump."
+        case .reversedDirection: return "Listen again for which note is higher."
+        }
+    }
+
     private func answerButton(_ answer: EarAnswer, challenge: EarChallenge) -> some View {
         let answered = session.phase != .awaitingAnswer
         let isCorrect = answer.id == challenge.correctAnswerID
         return Button {
-            player.stop()
+            stopAudio()
             session.submitTap(answerID: answer.id, progress: &store.progress, now: Date())
         } label: {
             HStack {
@@ -256,14 +329,20 @@ struct EarSessionView: View {
     // MARK: - Actions
 
     private func next() {
-        player.stop()
+        stopAudio()
         var generator = SystemRandomNumberGenerator()
         session.advance(mastery: store.progress.mastery, now: Date(), using: &generator)
         hasHeardPrompt = false
     }
 
-    private func close() {
+    private func stopAudio() {
         player.stop()
+        tone.stop()
+        echo.stop()
+    }
+
+    private func close() {
+        stopAudio()
         dismiss()
     }
 }

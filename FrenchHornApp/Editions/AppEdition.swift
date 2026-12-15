@@ -19,12 +19,12 @@ enum AppEdition: String, CaseIterable {
         return candidates.compactMap { $0 }.compactMap(AppEdition.init(rawValue:)).first ?? .horn
     }()
 
-    /// Working titles for the three new apps; only the horn title is a shipped name.
+    /// Display names for each instrument edition.
     var almanacTitle: String {
         switch self {
         case .horn: return "The Hornist's Almanac"
-        case .clarinet: return "The Clarinetist's Almanac"
-        case .flute: return "The Flutist's Almanac"
+        case .clarinet: return "Adagio Clarinet"
+        case .flute: return "Adagio Flute"
         case .trumpet: return "The Trumpeter's Almanac"
         }
     }
