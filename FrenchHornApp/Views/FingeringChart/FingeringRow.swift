@@ -4,6 +4,8 @@ struct FingeringRow: View {
     let instrument: Instrument
     let fingering: Fingering
     let index: Int
+    /// This row is the one drawn in the lever picture above the list.
+    var isShown = false
     @Environment(\.sizeCategory) private var sizeCategory
     @ScaledMetric(relativeTo: .caption) private var diameter: CGFloat = 28
 
@@ -60,7 +62,13 @@ struct FingeringRow: View {
         }
         .padding(.horizontal, AdagioTheme.Space.md)
         .padding(.vertical, AdagioTheme.Space.md)
+        .contentShape(Rectangle())
+        .background(isShown ? AdagioTheme.Colors.successMuted : .clear)
+        .overlay(alignment: .leading) {
+            if isShown { Rectangle().fill(AdagioTheme.Colors.success).frame(width: 3) }
+        }
         .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(isShown ? .isSelected : [])
         .accessibilityLabel("\(title), \(detail)")
         .accessibilityValue(description)
         .accessibilityIdentifier("fingerings.row.\(index)")

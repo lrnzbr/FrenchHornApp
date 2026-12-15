@@ -6,6 +6,7 @@ struct FingeringChartView: View {
     var isActive: Bool
     @State private var writtenMIDI: Int8 = 72
     @State private var prefersFlats = false
+    @State private var choice: FingeringChoice?
     @Environment(\.sizeCategory) private var sizeCategory
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -216,10 +217,7 @@ struct FingeringChartView: View {
                         WoodwindFingeringRow(profile: profile, fingering: fingering, index: index)
                     }
                 } else {
-                    ForEach(Array(selection.fingerings.enumerated()), id: \.offset) { index, fingering in
-                        if index > 0 { Divider().padding(.horizontal, AdagioTheme.Space.md) }
-                        FingeringRow(instrument: selection.instrument, fingering: fingering, index: index)
-                    }
+                    brassFingerings
                 }
             }
             .background(AdagioTheme.Colors.surface)
@@ -234,6 +232,28 @@ struct FingeringChartView: View {
             if instrument.hasTrigger1 {
                 Text(instrument.hasTrigger2 ? "T / T2 = thumb triggers" : "T = thumb trigger")
                     .font(.caption).foregroundColor(AdagioTheme.Colors.secondaryInk)
+            }
+        }
+    }
+
+    /// With a lever picture, one drawing shows the chosen row; the list still compares them all.
+    @ViewBuilder private var brassFingerings: some View {
+        let fingerings = selection.fingerings
+        let shown = choice.flatMap { $0 == FingeringChoice(selection, $0.index) ? $0.index : nil } ?? 0
+        let showsLevers = instrument.hasLeverOutline && HornLeverDiagram.outline != nil
+        if showsLevers, fingerings.indices.contains(shown) {
+            HornLeverDiagram(fingering: fingerings[shown])
+            Divider()
+        }
+        ForEach(Array(fingerings.enumerated()), id: \.offset) { index, fingering in
+            if index > 0 { Divider().padding(.horizontal, AdagioTheme.Space.md) }
+            if showsLevers, fingerings.count > 1 {
+                Button { choice = FingeringChoice(selection, index) } label: {
+                    FingeringRow(instrument: selection.instrument, fingering: fingering, index: index, isShown: index == shown)
+                }
+                .buttonStyle(.plain)
+            } else {
+                FingeringRow(instrument: selection.instrument, fingering: fingering, index: index)
             }
         }
     }
@@ -253,6 +273,19 @@ struct FingeringChartView: View {
             .buttonStyle(AdagioSecondaryButtonStyle())
             .accessibilityLabel("Use \(selection.prefersFlats ? "sharps" : "flats")")
             .accessibilityIdentifier("fingerings.spelling")
+    }
+}
+
+/// The row picked for the lever picture. It names its note, so it lapses when the note or instrument changes.
+private struct FingeringChoice: Equatable {
+    let instrumentID: Int
+    let writtenMIDI: Int8?
+    let index: Int
+
+    init(_ selection: FingeringSelection, _ index: Int) {
+        instrumentID = selection.instrument.id
+        writtenMIDI = selection.writtenMIDI
+        self.index = index
     }
 }
 
