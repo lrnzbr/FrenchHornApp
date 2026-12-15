@@ -22,11 +22,13 @@ private let o101 = Fingering(id: 4, valve1: true, valve2: false, valve3: true)
 private let o110 = Fingering(id: 5, valve1: true, valve2: true, valve3: false)
 private let o111 = Fingering(id: 6, valve1: true, valve2: true, valve3: true)
 
+// Trumpet fingerings since 2026-12-14 (was a copy of the single F horn table).
+// F3 is below the trumpet chart and is unverified.
 let mellophoneInFFingerings: [Note : [Fingering]] = [
 	F3 : [o100],
-	FSharp3 : [o010],
-	GFlat3 : [o010],
-	G3 : [open],
+	FSharp3 : [o111],
+	GFlat3 : [o111],
+	G3 : [o101],
 	GSharp3 : [o011],
 	AFlat3 : [o011],
 	A3 : [o110],
@@ -35,12 +37,12 @@ let mellophoneInFFingerings: [Note : [Fingering]] = [
 	B3 : [o010],
 
 	C4 : [open],
-	CSharp4 : [o110],
-	DFlat4 : [o110],
-	D4 : [o100],
-	DSharp4 : [o010],
-	EFlat4 : [o010],
-	E4 : [open],
+	CSharp4 : [o111],
+	DFlat4 : [o111],
+	D4 : [o101],
+	DSharp4 : [o011],
+	EFlat4 : [o011],
+	E4 : [o110],
 	F4 : [o100],
 	FSharp4 : [o010],
 	GFlat4 : [o010],
@@ -53,9 +55,9 @@ let mellophoneInFFingerings: [Note : [Fingering]] = [
 	B4 : [o010],
 
 	C5 : [open],
-	CSharp5 : [o010, o110],
-	DFlat5 : [o010, o110],
-	D5 : [open],
+	CSharp5 : [o110],
+	DFlat5 : [o110],
+	D5 : [o100],
 	DSharp5 : [o010],
 	EFlat5 : [o010],
 	E5 : [open],
