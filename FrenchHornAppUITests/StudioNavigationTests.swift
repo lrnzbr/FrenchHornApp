@@ -132,6 +132,32 @@ final class StudioNavigationTests: XCTestCase {
         capture("Fingerings selector")
     }
 
+    func testLeverPictureFollowsTheChosenFingering() {
+        app.buttons["Fingerings"].firstMatch.tap()
+        chooseHorn(2)
+        let levers = app.descendants(matching: .any)["fingerings.levers"]
+        let transport = app.buttons["reference.transport"]
+        expectValue(levers, "Pressed: thumb")
+        let second = app.buttons["fingerings.row.1"]
+        reveal(second, above: transport)
+        XCTAssertTrue(app.buttons["fingerings.row.0"].isSelected)
+        second.tap()
+        expectValue(levers, "No levers pressed")
+        XCTAssertTrue(second.isSelected)
+        capture("Fingerings lever picture, second row")
+
+        // A new note starts again from its first listed fingering.
+        app.swipeDown()
+        app.buttons["fingerings.previous"].tap()
+        expectValue(app.staticTexts["fingerings.writtenPitch"], "B4")
+        XCTAssertTrue(app.buttons["fingerings.row.0"].isSelected)
+        XCTAssertFalse(app.buttons["fingerings.row.1"].isSelected)
+        capture("Fingerings lever picture, B4")
+
+        chooseHorn(3)
+        XCTAssertFalse(levers.exists)
+    }
+
     func testReferencePlaybackStopsWhenPitchContextOrVisibilityChanges() {
         app.buttons["Fingerings"].firstMatch.tap()
         chooseHorn(2)
