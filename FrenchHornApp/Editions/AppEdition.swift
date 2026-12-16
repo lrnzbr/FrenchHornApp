@@ -32,7 +32,7 @@ enum AppEdition: String, CaseIterable {
     var instrumentNoun: String { rawValue }
 
     /// Beneath "Adagio" in the opening.
-    var openingCaption: String { "for \(instrumentNoun)" }
+    var openingCaption: String { "for \(instrumentNoun.capitalized)" }
 
     var chooserTitle: String { "Choose your \(instrumentNoun)" }
 
