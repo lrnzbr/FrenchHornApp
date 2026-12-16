@@ -7,6 +7,7 @@ final class StudioNavigationTests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
+        app.launchArguments = ["-skipOpening", "YES"]
         app.launch()
         if app.buttons["instrument.2"].waitForExistence(timeout: 3) {
             app.buttons["instrument.2"].tap()
@@ -491,7 +492,7 @@ final class WoodwindPracticeTests: XCTestCase {
     }
 
     private func launch(_ edition: String) {
-        app.launchArguments = ["-adagioEdition", edition]
+        app.launchArguments = ["-adagioEdition", edition, "-skipOpening", "YES"]
         app.launch()
         let firstClarinet = app.buttons["instrument.101"]
         if edition == "clarinet", firstClarinet.exists { firstClarinet.tap() }
@@ -504,5 +505,31 @@ final class WoodwindPracticeTests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+}
+
+/// The launch opening, which the other tests skip.
+final class OpeningTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        app.launch()
+    }
+
+    func testTapSkipsToTheApp() {
+        let splash = app.buttons["splash"]
+        XCTAssertTrue(splash.waitForExistence(timeout: 5))
+        splash.tap()
+        XCTAssertTrue(splash.waitForNonExistence(timeout: 3))
+        XCTAssertTrue(app.buttons.firstMatch.isHittable)
+    }
+
+    func testOpeningEndsByItself() {
+        let splash = app.buttons["splash"]
+        XCTAssertTrue(splash.waitForExistence(timeout: 5))
+        XCTAssertTrue(splash.waitForNonExistence(timeout: 12))
+        XCTAssertTrue(app.buttons.firstMatch.isHittable)
     }
 }
