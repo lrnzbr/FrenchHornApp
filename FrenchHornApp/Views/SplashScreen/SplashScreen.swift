@@ -33,15 +33,7 @@ struct SplashScreen: View {
                 SplashMovie(player: opening.picture, onReady: opening.raiseCurtain)
                     .opacity(opening.isLit ? 1 : 0)
                     .mask(sideFade(in: screen.size))
-                Text(AppEdition.current.almanacTitle)
-                    .font(.system(.largeTitle, design: .serif))
-                    .tracking(opening.showsTitle ? 0.5 : 4)
-                    .foregroundColor(Color(red: 0.945, green: 0.953, blue: 0.918))
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-                    .padding(.horizontal, AdagioTheme.Space.xl)
-                    .opacity(opening.showsTitle ? 1 : 0)
-                    .position(x: screen.size.width / 2, y: screen.size.height * 0.87)
+                SplashTitle(isShown: opening.showsTitle, writesOn: !opening.still, screen: screen.size)
             }
         }
         .ignoresSafeArea()
@@ -49,7 +41,7 @@ struct SplashScreen: View {
         .onTapGesture { opening.finish() }
         .statusBarHidden()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(AppEdition.current.almanacTitle), opening")
+        .accessibilityLabel("Adagio \(AppEdition.current.openingCaption), opening")
         .accessibilityHint("Skips to the app")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("splash")
@@ -87,7 +79,7 @@ final class SplashOpening: ObservableObject {
     let picture: AVPlayer
     /// With Reduce Motion the picture holds still and a second player carries the music.
     private let sound: AVPlayer
-    private let still: Bool
+    let still: Bool
     private var observers: [Any] = []
     private var end: NSObjectProtocol?
     private var guardTask: Task<Void, Never>?
@@ -113,7 +105,7 @@ final class SplashOpening: ObservableObject {
         }
         observers.append(sound.addBoundaryTimeObserver(forTimes: [NSValue(time: Self.lastChord)], queue: .main) { [weak self] in
             MainActor.assumeIsolated {
-                withAnimation(.easeOut(duration: 1.1)) { self?.showsTitle = true }
+                self?.showsTitle = true
             }
         })
         end = NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification,
@@ -151,6 +143,48 @@ final class SplashOpening: ObservableObject {
             if session.category == .ambient {
                 try? session.setActive(false, options: .notifyOthersOnDeactivation)
             }
+        }
+    }
+}
+
+/// "Adagio" in script, drawn on from left to right, with the instrument beneath it. Both lines are
+/// measured against the movie so they clear the flute at every screen size.
+private struct SplashTitle: View {
+    let isShown: Bool
+    /// False with Reduce Motion: the name fades in instead.
+    let writesOn: Bool
+    let screen: CGSize
+
+    var body: some View {
+        let width = min(screen.width, screen.height * SplashOpening.aspect)
+        ZStack(alignment: .top) {
+            Color.clear
+            Text("Adagio")
+                .font(.custom("SnellRoundhand", fixedSize: width * 0.245))
+                .fixedSize()
+                .padding(width * 0.1)               // the script swings outside its own bounds
+                .mask(alignment: .leading) { pen }
+                .opacity(isShown ? 1 : 0)
+                .animation(writesOn ? .easeOut(duration: 0.2) : .easeOut(duration: 1), value: isShown)
+                .alignmentGuide(.top) { $0[.firstTextBaseline] - screen.height * 0.841 }
+            Text(AppEdition.current.openingCaption)
+                .font(.system(size: width * 0.052, design: .serif))
+                .tracking(width * 0.003)
+                .opacity(isShown ? 0.85 : 0)
+                .animation(.easeInOut(duration: 0.9).delay(0.65), value: isShown)
+                .alignmentGuide(.top) { $0[.firstTextBaseline] - screen.height * 0.901 }
+        }
+        .foregroundColor(Color(red: 0.945, green: 0.953, blue: 0.918))
+    }
+
+    private var pen: some View {
+        GeometryReader { name in
+            let soft = name.size.width * 0.25
+            LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.8), .init(color: .clear, location: 1)],
+                           startPoint: .leading, endPoint: .trailing)
+                .frame(width: name.size.width + soft)
+                .offset(x: isShown || !writesOn ? 0 : -name.size.width - soft)
+                .animation(.easeInOut(duration: 1.3), value: isShown)
         }
     }
 }
