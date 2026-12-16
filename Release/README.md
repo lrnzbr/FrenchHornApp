@@ -167,3 +167,30 @@ MET-01/MET-02/MET-05, then interruption/route recovery and fresh permission flow
 Record the installed version/build on each real device. An external testing group
 may require Apple's beta review; uploading a build is not a public App Store
 release.
+
+## All four apps · 15 December 2026
+
+Uploaded from `testflight-builds` (`main` at `b3ac03b` plus the commit that sets the
+build numbers and gives the trumpet app its name and icon), built against `AdagioCore`
+commit `467a75d`. Apple finished processing all four the same evening.
+
+| App | App Store ID | Version (build) | Internal group |
+|---|---|---|---|
+| The Hornist's Almanac | 6462354990 | 1.3.0 (19) | Adagio iPad Testing |
+| Adagio Clarinet | 6846775957 | 1.0 (3) | Adagio Testing |
+| Adagio Flute | 6846775811 | 1.0 (2) | Adagio Testing |
+| Adagio Trumpet | 6847960149 | 1.0 (1) | Adagio Testing |
+
+- The Adagio Trumpet entry was created that day: English (U.S.), SKU `ADAGIO-TRUMPET`,
+  bundle ID `dev.lorenzobrown.TrumpetApp`.
+- Each group holds one tester, the owner's existing account. Automatic distribution is
+  off, so a new build must be added to its group by hand.
+- The clarinet and flute apps need iOS 27.0; the horn and trumpet apps need iOS 17.0.
+- The archives are in Xcode's Archives folder under `2026-12-15`.
+- Before the upload, all 16 UI tests passed on `main` (iPhone simulator, microphone off)
+  and each Release build was launched once in the simulator. Installation from
+  TestFlight and the device acceptance run are not yet verified.
+- The horn app's App Store draft still has build 1.3.0 (1) attached.
+
+For the next upload, raise `CURRENT_PROJECT_VERSION` for the target in question, archive
+its scheme, and export with `Release/UploadOptions.plist` as described above.
