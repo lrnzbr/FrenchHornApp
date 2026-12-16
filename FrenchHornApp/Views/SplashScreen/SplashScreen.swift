@@ -1,14 +1,18 @@
 import AVFoundation
 import SwiftUI
 
-/// The opening: the instrument turns slowly on a dark stage while a few bars of its family play.
+/// The opening: a close pass along the instrument on a dark stage while a few bars of its family play.
 ///
 /// The movie carries its own music and a transparent background. Only targets that bundle
 /// `<edition>-intro.mov` have an opening; the others go straight to the app. The movies are
 /// built in `InstrumentModels/Intros`.
 struct SplashScreen: View {
     /// This edition's opening. VoiceOver users go straight in, so speech and music never overlap.
+    /// UI tests pass `-skipOpening YES` in debug builds.
     static var movie: URL? {
+        #if DEBUG
+        guard !UserDefaults.standard.bool(forKey: "skipOpening") else { return nil }
+        #endif
         guard !UIAccessibility.isVoiceOverRunning else { return nil }
         return Bundle.main.url(forResource: "\(AppEdition.current.rawValue)-intro", withExtension: "mov")
     }
@@ -148,7 +152,7 @@ final class SplashOpening: ObservableObject {
 }
 
 /// "Adagio" in script, drawn on from left to right, with the instrument beneath it. Both lines are
-/// measured against the movie so they clear the flute at every screen size.
+/// measured against the movie so they clear the instrument at every screen size.
 private struct SplashTitle: View {
     let isShown: Bool
     /// False with Reduce Motion: the name fades in instead.
