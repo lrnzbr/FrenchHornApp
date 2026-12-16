@@ -106,6 +106,11 @@ model. Changing a note or instrument stops the reference tone; changing only its
 enharmonic spelling preserves the tone. Valve diagrams expose pressed/released
 states to VoiceOver and wrap at accessibility text sizes.
 
+On the double horn, Fingerings draws the valves and levers and fills in the ones to press; tap another
+row to see that fingering. The line art is the `HornLevers` data asset, generated from the 3D model by
+`InstrumentModels/FrenchHorn/source/make_app_outline.py` (a separate repository), not edited by hand. It
+has not been checked by a hornist. Other horns keep the plain chart because their levers differ.
+
 The tuner presents the written and sounding notes, signed cents, direction and a
 pitch meter derived from the existing tuning calculation. Paused or unavailable
 input clears the readout and hides the needle. Pause/Resume uses the same recording
@@ -168,6 +173,8 @@ on-device installation is not yet verified. See the
 [beta test notes](Testing/TESTFLIGHT_WHAT_TO_TEST.txt).
 
 ## UI design study
+
+The [Figma design handoff](Design/FIGMA_HANDOFF.md) links the shared, editable design source for the horn core tools and records the design-to-code workflow and current release scope.
 
 The [Adagio Studios design study](Design/DESIGN.md) documents Mobbin research,
 shared visual tokens, component contracts, accessibility requirements and the

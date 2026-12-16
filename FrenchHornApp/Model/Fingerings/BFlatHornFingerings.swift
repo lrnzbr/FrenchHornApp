@@ -23,6 +23,7 @@ private let o101 = Fingering(id: 4, trigger1: false, valve1: true, valve2: false
 private let o110 = Fingering(id: 5, trigger1: false, valve1: true, valve2: true, valve3: false)
 private let o111 = Fingering(id: 6, trigger1: false, valve1: true, valve2: true, valve3: true)
 private let s123 = Fingering(id: 7, trigger1: true, valve1: true, valve2: true, valve3: true)
+private let o001 = Fingering(id: 8, trigger1: false, valve1: false, valve2: false, valve3: true)
 
 let SingleBFlatHornFingeringsFWritten: [Note : [Fingering]] = [
 	F3 : [open],
@@ -44,12 +45,12 @@ let SingleBFlatHornFingeringsFWritten: [Note : [Fingering]] = [
 	EFlat4 : [o100],
 	E4 : [o010],
 	F4 : [open],
-	FSharp4 : [o011],
-	GFlat4 : [o011],
+	FSharp4 : [o110, o001],
+	GFlat4 : [o110, o001],
 	G4 : [o100],
 	GSharp4 : [o011],
 	AFlat4 : [o011],
-	A4 : [o110, o101],
+	A4 : [o110, o001],
 	ASharp4 : [o100],
 	BFlat4 : [o100],
 	B4 : [o010],
@@ -100,15 +101,15 @@ let SingleBFlatHornFingeringsBFlatWritten: [Note : [Fingering]] = [
 	G4 : [open],
 	GSharp4 : [o011],
 	AFlat4 : [o011],
-	A4 : [o011],
+	A4 : [o110],
 	ASharp4 : [o100],
 	BFlat4 : [o100],
 	B4 : [o010],
 
 	C5 : [open],
-	CSharp5 : [o110, o010],
-	DFlat5 : [o110, o010],
-	D5 : [o110, o010],
+	CSharp5 : [o010, o110],
+	DFlat5 : [o010, o110],
+	D5 : [open],
 	DSharp5 : [o010],
 	EFlat5 : [o010],
 	E5 : [open],
