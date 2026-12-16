@@ -299,10 +299,10 @@
 		AE310200000000000000006B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AD0000000000000000000191 /* PrivacyInfo.xcprivacy */; };
 		AE310200000000000000006C /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = EB1474872A3588C30048CD21 /* Sounds */; };
 		AE310200000000000000006D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB4D9F4B28BD5B5B00C7DDCC /* Assets.xcassets */; };
-		AE4000000000000000000002 /* flute-intro.mov in Resources */ = {isa = PBXBuildFile; fileRef = AE4000000000000000000001 /* flute-intro.mov */; };
-		AE4000000000000000000032 /* trumpet-intro.mov in Resources */ = {isa = PBXBuildFile; fileRef = AE4000000000000000000031 /* trumpet-intro.mov */; };
-		AE4000000000000000000022 /* horn-intro.mov in Resources */ = {isa = PBXBuildFile; fileRef = AE4000000000000000000021 /* horn-intro.mov */; };
-		AE4000000000000000000012 /* clarinet-intro.mov in Resources */ = {isa = PBXBuildFile; fileRef = AE4000000000000000000011 /* clarinet-intro.mov */; };
+		AE4500000000000000000002 /* flute-intro.mov in Resources */ = {isa = PBXBuildFile; fileRef = AE4500000000000000000001 /* flute-intro.mov */; };
+		AE4500000000000000000032 /* trumpet-intro.mov in Resources */ = {isa = PBXBuildFile; fileRef = AE4500000000000000000031 /* trumpet-intro.mov */; };
+		AE4500000000000000000022 /* horn-intro.mov in Resources */ = {isa = PBXBuildFile; fileRef = AE4500000000000000000021 /* horn-intro.mov */; };
+		AE4500000000000000000012 /* clarinet-intro.mov in Resources */ = {isa = PBXBuildFile; fileRef = AE4500000000000000000011 /* clarinet-intro.mov */; };
 		AE310300000000000000000D /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB59ED8B28D137B200FC21EA /* Extensions.swift */; };
 		AE310300000000000000000E /* Key+Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB14746F2A356EC40048CD21 /* Key+Shortcuts.swift */; };
 		AE310300000000000000000F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4D9F4928BD5B5900C7DDCC /* ContentView.swift */; };
@@ -530,10 +530,10 @@
 		AE2000000000000000000011 /* EarTrainingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarTrainingStore.swift; sourceTree = "<group>"; };
 		AE2000000000000000000013 /* EarTrainingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarTrainingView.swift; sourceTree = "<group>"; };
 		AE3000000000000000000001 /* AppEdition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEdition.swift; sourceTree = "<group>"; };
-		AE4000000000000000000001 /* flute-intro.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = "flute-intro.mov"; sourceTree = "<group>"; };
-		AE4000000000000000000031 /* trumpet-intro.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = "trumpet-intro.mov"; sourceTree = "<group>"; };
-		AE4000000000000000000021 /* horn-intro.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = "horn-intro.mov"; sourceTree = "<group>"; };
-		AE4000000000000000000011 /* clarinet-intro.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = "clarinet-intro.mov"; sourceTree = "<group>"; };
+		AE4500000000000000000001 /* flute-intro.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = "flute-intro.mov"; sourceTree = "<group>"; };
+		AE4500000000000000000031 /* trumpet-intro.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = "trumpet-intro.mov"; sourceTree = "<group>"; };
+		AE4500000000000000000021 /* horn-intro.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = "horn-intro.mov"; sourceTree = "<group>"; };
+		AE4500000000000000000011 /* clarinet-intro.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = "clarinet-intro.mov"; sourceTree = "<group>"; };
 		AE3000000000000000000003 /* WoodwindFingeringRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WoodwindFingeringRow.swift; sourceTree = "<group>"; };
 		AE3101000000000000000002 /* ClarinetApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClarinetApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE3102000000000000000002 /* FluteApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FluteApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -706,7 +706,7 @@
 			isa = PBXGroup;
 			children = (
 				AE3000000000000000000005 /* Editions */,
-				AE4000000000000000000003 /* Intros */,
+				AE4500000000000000000003 /* Intros */,
 				EBDB74A52D39929C005C2F80 /* Controllers */,
 				EB0360EE2A84B7DF004C27F3 /* Theme */,
 				EB499E352A844114000BA308 /* ViewModel */,
@@ -912,13 +912,13 @@
 			path = Editions;
 			sourceTree = "<group>";
 		};
-		AE4000000000000000000003 /* Intros */ = {
+		AE4500000000000000000003 /* Intros */ = {
 			isa = PBXGroup;
 			children = (
-				AE4000000000000000000001 /* flute-intro.mov */,
-				AE4000000000000000000031 /* trumpet-intro.mov */,
-				AE4000000000000000000021 /* horn-intro.mov */,
-				AE4000000000000000000011 /* clarinet-intro.mov */,
+				AE4500000000000000000001 /* flute-intro.mov */,
+				AE4500000000000000000031 /* trumpet-intro.mov */,
+				AE4500000000000000000021 /* horn-intro.mov */,
+				AE4500000000000000000011 /* clarinet-intro.mov */,
 			);
 			path = Intros;
 			sourceTree = "<group>";
@@ -1106,7 +1106,7 @@
 				AD0000000000000000000192 /* PrivacyInfo.xcprivacy in Resources */,
 				EB1474882A3588C30048CD21 /* Sounds in Resources */,
 				EB4D9F4C28BD5B5B00C7DDCC /* Assets.xcassets in Resources */,
-				AE4000000000000000000022 /* horn-intro.mov in Resources */,
+				AE4500000000000000000022 /* horn-intro.mov in Resources */,
 				AD2600000000000000000106 /* Bravura.otf in Resources */,
 				AD2600000000000000000107 /* Bravura-OFL.txt in Resources */,
 			);
@@ -1120,7 +1120,7 @@
 				AE310100000000000000006B /* PrivacyInfo.xcprivacy in Resources */,
 				AE310100000000000000006C /* Sounds in Resources */,
 				AE310100000000000000006D /* Assets.xcassets in Resources */,
-				AE4000000000000000000012 /* clarinet-intro.mov in Resources */,
+				AE4500000000000000000012 /* clarinet-intro.mov in Resources */,
 				AD2600000000000000000206 /* Bravura.otf in Resources */,
 				AD2600000000000000000207 /* Bravura-OFL.txt in Resources */,
 			);
@@ -1134,7 +1134,7 @@
 				AE310200000000000000006B /* PrivacyInfo.xcprivacy in Resources */,
 				AE310200000000000000006C /* Sounds in Resources */,
 				AE310200000000000000006D /* Assets.xcassets in Resources */,
-				AE4000000000000000000002 /* flute-intro.mov in Resources */,
+				AE4500000000000000000002 /* flute-intro.mov in Resources */,
 				AD2600000000000000000306 /* Bravura.otf in Resources */,
 				AD2600000000000000000307 /* Bravura-OFL.txt in Resources */,
 			);
@@ -1148,7 +1148,7 @@
 				AE310300000000000000006B /* PrivacyInfo.xcprivacy in Resources */,
 				AE310300000000000000006C /* Sounds in Resources */,
 				AE310300000000000000006D /* Assets.xcassets in Resources */,
-				AE4000000000000000000032 /* trumpet-intro.mov in Resources */,
+				AE4500000000000000000032 /* trumpet-intro.mov in Resources */,
 				AD2600000000000000000406 /* Bravura.otf in Resources */,
 				AD2600000000000000000407 /* Bravura-OFL.txt in Resources */,
 			);
