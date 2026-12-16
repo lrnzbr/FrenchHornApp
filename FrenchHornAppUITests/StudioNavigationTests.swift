@@ -407,3 +407,102 @@ final class StudioNavigationTests: XCTestCase {
         add(attachment)
     }
 }
+
+/// Runs the shared screens with the same edition configuration used by the woodwind targets.
+final class WoodwindPracticeTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    func testFluteEtudeRunsAndCompositionPersists() {
+        launch("flute")
+        let lesson = app.buttons["studio.lesson.flute.c.studio.first-tones"]
+        XCTAssertTrue(lesson.waitForExistence(timeout: 8))
+        snapshot("Flute etudes")
+        lesson.tap()
+        XCTAssertTrue(app.staticTexts["Air Steps"].waitForExistence(timeout: 5))
+        snapshot("Air Steps")
+        app.buttons["studio.run.listen"].tap()
+        let stop = app.buttons["studio.run.stop"]
+        XCTAssertTrue(stop.waitForExistence(timeout: 5))
+        snapshot("Play Along")
+        stop.tap()
+        XCTAssertTrue(app.buttons["studio.run.listen"].waitForExistence(timeout: 5))
+        app.buttons["studio.backing"].tap()
+        app.buttons["Chamber"].firstMatch.tap()
+        app.buttons["studio.run.follow"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Count in"))
+            .firstMatch.waitForExistence(timeout: 5))
+        stop.tap()
+        app.buttons["Done"].tap()
+
+        app.buttons["Compose"].firstMatch.tap()
+        app.buttons["studio.composition.new"].tap()
+        let title = app.textFields["studio.editor.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        let uniqueTitle = "Studio test \(Int(Date().timeIntervalSince1970))"
+        title.tap()
+        title.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "Untitled melody".count) + uniqueTitle)
+        app.swipeUp()
+        let add = app.buttons["studio.editor.note"]
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        add.tap()
+        app.buttons["studio.editor.save"].tap()
+        XCTAssertTrue(app.staticTexts[uniqueTitle].waitForExistence(timeout: 5))
+
+        launch("flute")
+        app.buttons["Compose"].firstMatch.tap()
+        let saved = app.staticTexts[uniqueTitle]
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        saved.tap()
+        XCTAssertTrue(app.staticTexts["0 beats open"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["G4, quarter"].exists)
+        snapshot("Saved composition")
+    }
+
+    func testClarinetChartAndEarEchoEntry() {
+        launch("clarinet")
+        let lesson = app.buttons["studio.lesson.clarinet.bflat.studio.first-tones"]
+        XCTAssertTrue(lesson.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Open G"].exists)
+        snapshot("Clarinet etudes")
+        app.buttons["Fingerings"].firstMatch.tap()
+        let chart = app.descendants(matching: .any)["fingerings.row.0"].firstMatch
+        XCTAssertTrue(chart.waitForExistence(timeout: 5))
+        app.swipeUp()
+        snapshot("Clarinet fingering")
+        XCTAssertTrue((chart.value as? String)?.contains("Left") == true)
+
+        app.buttons["Ear"].firstMatch.tap()
+        app.buttons["ear.start.notes"].tap()
+        let prompt = app.buttons["ear.prompt"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        prompt.tap()
+        let echo = app.buttons["ear.echo.switch"]
+        XCTAssertTrue(echo.waitForExistence(timeout: 5))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: echo)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 6), .completed)
+        echo.tap()
+        XCTAssertTrue(app.buttons["ear.echo.record"].waitForExistence(timeout: 5))
+        snapshot("Clarinet ear echo")
+    }
+
+    private func launch(_ edition: String) {
+        app.launchArguments = ["-adagioEdition", edition]
+        app.launch()
+        let firstClarinet = app.buttons["instrument.101"]
+        if edition == "clarinet", firstClarinet.exists { firstClarinet.tap() }
+        XCTAssertTrue(app.buttons["Practice"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["Practice"].firstMatch.tap()
+    }
+
+    private func snapshot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}
