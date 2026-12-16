@@ -1,7 +1,8 @@
+import AdagioCore
 import SwiftUI
 
 private enum PracticeTool: String, CaseIterable {
-    case fingerings, tuner, metronome, ear
+    case fingerings, tuner, metronome, ear, practice
 
     var title: String {
         switch self {
@@ -9,6 +10,7 @@ private enum PracticeTool: String, CaseIterable {
         case .tuner: return "Tuner"
         case .metronome: return "Metronome"
         case .ear: return "Ear"
+        case .practice: return "Practice"
         }
     }
 
@@ -18,6 +20,7 @@ private enum PracticeTool: String, CaseIterable {
         case .tuner: return "tuningfork"
         case .metronome: return "metronome"
         case .ear: return "ear"
+        case .practice: return "music.quarternote.3"
         }
     }
 }
@@ -25,15 +28,31 @@ private enum PracticeTool: String, CaseIterable {
 struct MainMenu: View {
     var instrument: Instrument
     @StateObject private var viewModel = InstrumentViewModel.shared
-    @AppStorage("adagio.selectedTool") private var selectedToolID = PracticeTool.fingerings.rawValue
+    @AppStorage("adagio.selectedTool") private var selectedToolID = ""
     @State private var showingSettings = false
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
-    private var selectedTool: PracticeTool { PracticeTool(rawValue: selectedToolID) ?? .fingerings }
+    private var selectedTool: PracticeTool {
+        if let tool = PracticeTool(rawValue: selectedToolID), tool != .practice || woodwindProfile != nil {
+            return tool
+        }
+        return woodwindProfile == nil ? .fingerings : .practice
+    }
+
+    private var woodwindProfile: InstrumentProfile? {
+        guard let profile = currentInstrument.profile, profile.family != .brass else { return nil }
+        return profile
+    }
     private var currentInstrument: Instrument { viewModel.selectedInstrument ?? instrument }
 
     var body: some View {
         TabView(selection: Binding(get: { selectedTool }, set: { selectedToolID = $0.rawValue })) {
+            if let profile = woodwindProfile {
+                destination(.practice) {
+                    PracticeStudioView(profile: profile, isActive: selectedTool == .practice && !showingSettings)
+                        .id(profile.id)
+                }
+            }
             destination(.fingerings) {
                 FingeringChartView(instrument: currentInstrument,
                                    isActive: selectedTool == .fingerings && !showingSettings)
