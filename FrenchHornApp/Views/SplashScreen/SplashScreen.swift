@@ -97,7 +97,7 @@ private struct SplashStage: View {
                     .opacity(opening.isLit ? 1 : 0)
                     .mask(fade(.horizontal, showing: picture.width < size.width - 1))
                     .mask(fade(.vertical, showing: picture.height < size.height - 1))
-                SplashTitle(isShown: opening.showsTitle, writesOn: !opening.still, film: opening.film, picture: picture)
+                SplashTitle(isShown: opening.showsTitle, writesOn: !opening.still, film: opening.film, picture: picture, window: size)
             }
             .frame(width: picture.width, height: picture.height)
         }
@@ -220,10 +220,13 @@ private struct SplashTitle: View {
     let writesOn: Bool
     let film: SplashFilm
     let picture: CGSize
+    let window: CGSize
 
     var body: some View {
         let size = picture.width * film.lettering
-        let line = picture.height * film.title.y
+        // Where the window crops the picture, the caption still clears its lower edge by a twentieth.
+        let lowest = (picture.height + window.height) / 2 - window.height * 0.05 - size * 0.59
+        let line = min(picture.height * film.title.y, lowest)
         ZStack(alignment: .top) {
             Color.clear
             Text("Adagio")
