@@ -163,7 +163,9 @@ permissions, wired/Bluetooth/USB routes, metronome timing and controls, accessib
 and longer practice sessions. Development-build checks remain separate from beta
 results; the new hold and metronome enhancements still need physical beta testing.
 
-Version 1.3.0 (build 1) has a signed Release archive and App Store distribution
+All four apps have had a TestFlight build since 15 December 2026; the
+[build record](Release/README.md#all-four-apps--15-december-2026) lists the versions.
+The horn app's first beta came earlier: version 1.3.0 (build 1) has a signed Release archive and App Store distribution
 export, and was uploaded successfully on 22 October 2026. Apple has finished
 processing it. On 23 October, the internal group **Adagio iPad Testing** was
 enabled with only the owner's existing account and build 1.3.0 (1), status

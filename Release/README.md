@@ -167,3 +167,44 @@ MET-01/MET-02/MET-05, then interruption/route recovery and fresh permission flow
 Record the installed version/build on each real device. An external testing group
 may require Apple's beta review; uploading a build is not a public App Store
 release.
+
+## All four apps · 15 December 2026
+
+Uploaded from `testflight-builds` (`main` at `b3ac03b` plus the commit that sets the
+build numbers and gives the trumpet app its name and icon), built against `AdagioCore`
+commit `467a75d`. Apple finished processing all four the same evening.
+
+| App | App Store ID | Version (build) | Internal group |
+|---|---|---|---|
+| The Hornist's Almanac | 6462354990 | 1.3.0 (19) | Adagio iPad Testing |
+| Adagio Clarinet | 6846775957 | 1.0 (3) | Adagio Testing |
+| Adagio Flute | 6846775811 | 1.0 (2) | Adagio Testing |
+| Adagio Trumpet | 6847960149 | 1.0 (1) | Adagio Testing |
+
+- The Adagio Trumpet entry was created that day: English (U.S.), SKU `ADAGIO-TRUMPET`,
+  bundle ID `dev.lorenzobrown.TrumpetApp`.
+- Each group holds one tester, the owner's existing account. Automatic distribution is
+  off, so a new build must be added to its group by hand.
+- The clarinet and flute apps need iOS 27.0; the horn and trumpet apps need iOS 17.0.
+- The archives are in Xcode's Archives folder under `2026-12-15`.
+- Before the upload, all 16 UI tests passed on `main` (iPhone simulator, microphone off)
+  and each Release build was launched once in the simulator. TestFlight shows horn
+  build 19 installed on the owner's iPhone that night, with no crashes reported. The
+  device acceptance run is not yet done.
+- The horn app's App Store draft still has build 1.3.0 (1) attached.
+
+### Horn build 20 · 16 December 2026
+
+The Hornist's Almanac 1.3.0 (20) replaces build 19 for testers. The only change is the
+name under the icon, now "Adagio for Horn"; build 19 shows "FrenchHornApp". It was
+archived from `testflight-builds` at `02f9320` against the same `AdagioCore` commit, and
+added to Adagio iPad Testing. The archive is in Xcode's Archives folder under
+`2026-12-16`. The UI tests were not repeated for this change.
+
+`xcodebuild -exportArchive` failed that morning with "Failed to Use Accounts", also after
+signing in again in Xcode's settings, where the account and its teams showed correctly.
+Uploading the same archive from Xcode's Archives window (Distribute App, App Store
+Connect) worked. The cause was not found.
+
+For the next upload, raise `CURRENT_PROJECT_VERSION` for the target in question, archive
+its scheme, and export with `Release/UploadOptions.plist` as described above.

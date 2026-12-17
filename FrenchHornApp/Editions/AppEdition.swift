@@ -25,7 +25,7 @@ enum AppEdition: String, CaseIterable {
         case .horn: return "The Hornist's Almanac"
         case .clarinet: return "Adagio Clarinet"
         case .flute: return "Adagio Flute"
-        case .trumpet: return "The Trumpeter's Almanac"
+        case .trumpet: return "Adagio Trumpet"
         }
     }
 
