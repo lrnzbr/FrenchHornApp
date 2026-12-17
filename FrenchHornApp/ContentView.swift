@@ -9,13 +9,13 @@ import SwiftUI
 
 struct ContentView: View {
     @AppStorage("adagio.appearance") private var appearanceID = AdagioAppearance.system.rawValue
-    @State private var opening = SplashScreen.movie
+    @State private var opening = SplashScreen.films
 
     var body: some View {
         ZStack {
-            if let opening {
-                SplashScreen(movie: opening) {
-                    withAnimation(.easeInOut(duration: 0.7)) { self.opening = nil }
+            if !opening.isEmpty {
+                SplashScreen(films: opening) {
+                    withAnimation(.easeInOut(duration: 0.7)) { opening = [] }
                 }
                 .transition(.opacity)
                 .zIndex(1)
