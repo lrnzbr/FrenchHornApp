@@ -208,3 +208,25 @@ Connect) worked. The cause was not found.
 
 For the next upload, raise `CURRENT_PROJECT_VERSION` for the target in question, archive
 its scheme, and export with `Release/UploadOptions.plist` as described above.
+
+### Full-screen openings · 17 December 2026
+
+Archived from `testflight-full-screen` (`main` at `29b412f`, the merge of #18, plus the
+commit that raises the build numbers) against `AdagioCore` commit `467a75d`. Each app now
+bundles its opening in three shapes; see `InstrumentModels/Intros/README.md`.
+
+| App | Version (build) | Uploaded |
+|---|---|---|
+| The Hornist's Almanac | 1.3.0 (21) | 17 December, from Xcode's Archives window |
+| Adagio Clarinet | 1.0 (4) | 21 December, with `xcodebuild -exportArchive` |
+| Adagio Flute | 1.0 (3) | 21 December, with `xcodebuild -exportArchive` |
+| Adagio Trumpet | 1.0 (2) | 21 December, with `xcodebuild -exportArchive` |
+
+- `xcodebuild -exportArchive` failed again on 17 December with "Failed to Use Accounts", but worked
+  on 21 December with no change on this side.
+- The archives are in Xcode's Archives folder under `2026-12-17`. Release app sizes:
+  horn 55 MB, trumpet 47 MB, clarinet 37 MB, flute 32 MB.
+- Before archiving, the two `WoodwindPracticeTests` passed on `main` (iPhone 17
+  simulator, microphone off). Earlier that day they had crashed on `main` and on #18
+  while the Mac was heavily loaded; the other 14 UI tests passed on #18.
+- None of the four builds has been added to its test group yet.
