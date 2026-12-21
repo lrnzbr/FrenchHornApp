@@ -218,14 +218,15 @@ bundles its opening in three shapes; see `InstrumentModels/Intros/README.md`.
 | App | Version (build) | Uploaded |
 |---|---|---|
 | The Hornist's Almanac | 1.3.0 (21) | 17 December, from Xcode's Archives window |
-| Adagio Clarinet | 1.0 (4) | not yet |
-| Adagio Flute | 1.0 (3) | not yet |
-| Adagio Trumpet | 1.0 (2) | not yet |
+| Adagio Clarinet | 1.0 (4) | 21 December, with `xcodebuild -exportArchive` |
+| Adagio Flute | 1.0 (3) | 21 December, with `xcodebuild -exportArchive` |
+| Adagio Trumpet | 1.0 (2) | 21 December, with `xcodebuild -exportArchive` |
 
-- `xcodebuild -exportArchive` again failed with "Failed to Use Accounts".
+- `xcodebuild -exportArchive` failed again on 17 December with "Failed to Use Accounts", but worked
+  on 21 December with no change on this side.
 - The archives are in Xcode's Archives folder under `2026-12-17`. Release app sizes:
   horn 55 MB, trumpet 47 MB, clarinet 37 MB, flute 32 MB.
 - Before archiving, the two `WoodwindPracticeTests` passed on `main` (iPhone 17
   simulator, microphone off). Earlier that day they had crashed on `main` and on #18
   while the Mac was heavily loaded; the other 14 UI tests passed on #18.
-- Build 21 has not yet been added to Adagio iPad Testing.
+- None of the four builds has been added to its test group yet.
